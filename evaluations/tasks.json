@@ -1,0 +1,72 @@
+[
+  {
+    "id": "UI01",
+    "task": "排行榜奖励弹窗",
+    "module": "game-ui",
+    "case": "M06",
+    "reject": "照搬结算、擅加领取"
+  },
+  {
+    "id": "UI02",
+    "task": "标题头重、框体很挤",
+    "module": "ui-frame",
+    "case": "M02",
+    "reject": "继续加花纹却不看整页"
+  },
+  {
+    "id": "UI03",
+    "task": "概率读表像按钮",
+    "module": "game-ui",
+    "case": "M01",
+    "reject": "把数据行改成可点形状"
+  },
+  {
+    "id": "UI04",
+    "task": "活动横幅设计图做四个方向",
+    "module": "illustration",
+    "case": "C02",
+    "reject": "只调颜色或改动导航"
+  },
+  {
+    "id": "FR01",
+    "task": "框体排版节奏",
+    "module": "ui-frame",
+    "case": "C03",
+    "reject": "强切631、套另一类步长"
+  },
+  {
+    "id": "IC01",
+    "task": "系列图标画风漂移",
+    "module": "game-icon",
+    "case": "M03",
+    "reject": "只比第一件不看相邻辨识"
+  },
+  {
+    "id": "AR01",
+    "task": "武将插画双人动作",
+    "module": "character-art",
+    "case": "M05",
+    "reject": "眼神、握持和道具接点不通"
+  },
+  {
+    "id": "ED01",
+    "task": "只改底稿一角",
+    "module": "image-editing",
+    "case": "C01",
+    "reject": "底稿不符、保护区变化"
+  },
+  {
+    "id": "QA01",
+    "task": "领取状态审核",
+    "module": "game-ui",
+    "case": "C04",
+    "reject": "去色后状态不可区分"
+  },
+  {
+    "id": "QA02",
+    "task": "提取透明素材",
+    "module": "image-editing",
+    "case": "C06",
+    "reject": "用棋盘预览冒充透明"
+  }
+]

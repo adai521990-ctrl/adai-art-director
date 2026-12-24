@@ -1,0 +1,13 @@
+*
+!*/
+!*.md
+!*.py
+!*.json
+!*.yml
+!requirements.txt
+!.gitignore
+!.gitattributes
+.local/
+private/
+.venv/
+__pycache__/
