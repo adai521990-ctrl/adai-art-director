@@ -243,7 +243,7 @@ class Production(unittest.TestCase):
                               ('伸缩测试','nine-slice-design'), ('引擎交付','engine-handoff')]:
             self.assertIn(module, art.route(query))
             self.assertTrue((ROOT/'skills'/module/'SKILL.md').is_file())
-        self.assertEqual(art.VERSION, '0.9.8')
+        self.assertEqual(art.VERSION, '1.0.0')
 
     def test_runtime_demo(self):
         dest = self.dir/'runtime'

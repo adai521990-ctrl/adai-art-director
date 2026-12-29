@@ -1,7 +1,7 @@
 ---
 name: art-director
 description: Use when 游戏美术立项、制作、审图或接手项目。按项目和任务分派。
-version: 0.9.8
+version: 1.0.0
 author: Game Art Director
 license: Proprietary
 metadata:
@@ -29,3 +29,4 @@ metadata:
 - 素材入屏读 `art-integration`；涉及交互过渡读 `motion-design`。先逐项检查明确的叠压关系与保护区，再查最终合成。重点稿使用 `multi-perspective-review`，先收可见事实，再核规范；不以多角色自问自答代替独立盲评。
 
 例：用户说“这张右侧太挤”。先确认唯一底图与保护项，在同底关闭弱装饰；仍挤查版心和组距，否则减少右侧视觉重量。给出缩小整屏和局部对照，不重做无关区。
+改版先用 impact 找直接受影响的页面与状态，审完槽位再 batch-build。开发交接使用 handoff-zip 和 handoff-check；仓库源码包与项目开发包不能混用。旧版 schema 1 可沿用，图库与反馈必须显式指定外置 GAD_DATA。

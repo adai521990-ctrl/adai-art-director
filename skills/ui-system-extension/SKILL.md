@@ -1,7 +1,7 @@
 ---
 name: ui-system-extension
 description: Use when 用户要求从一个界面延展系统、规划页面与状态时使用。
-version: 0.9.8
+version: 1.0.0
 author: Game Art Director
 license: Proprietary
 metadata:

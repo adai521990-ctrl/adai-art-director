@@ -1,7 +1,7 @@
 ---
 name: component-library
 description: Use when 复用已有控件、补状态、检查缺件时使用。
-version: 0.9.8
+version: 1.0.0
 author: Game Art Director
 license: Proprietary
 metadata:
@@ -20,3 +20,4 @@ metadata:
 审核前列出“组件 → 使用页 → 最长文案 → 最坏状态”，改共享件须回看所有使用页。程序只能发现已声明状态的缺件，不能替策划推导缺失需求。
 
 命令均追加私有批次的 contract.json 路径，字段和执行顺序见 knowledge/production.md。
+改版时用 `art.py impact 旧合同 新合同` 对照同项目两份合图，列出变动状态及直接使用页。回到具体状态逐个查最小宽与常规宽，尤其核删除件原来的使用页。没有声明的依赖、动态文案变化仍需人工追踪。

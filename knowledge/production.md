@@ -1,4 +1,4 @@
-# 从页面到程序交接 · v0.9.8
+# 从页面到程序交接 · v1.0.0
 
 适合已经有明确需求和透明组件合图的游戏 UI 批次，不处理任意截图语义分割、OCR 去字或原生工程导入。只用 Python 和 Pillow，本地、串行执行。仓库仅存方法和测试；一项目一私有目录，一批一版，图片、确认依据、文件摘要与 delivery 都留在私有目录。不要用 Git 仓库、Skill 或发布目录做产出目录。
 
@@ -49,5 +49,14 @@ python -X utf8 art.py delivery-check ../batch/contract.json
 - `sprite-split/` 按名切原尺寸 RGBA；`asset-manifest/assets.json` 登记状态、页面、框、边距、摘要和以 delivery 为根的相对路径。不能推断未声明需求。
 - `nine-slice/` 每件六种实际 PNG 压力预览，顺序为极窄、原宽、加宽、极宽、加高、双向；退化尺寸可能相同。sizes.json 核四角，净边、文字可用宽与纹理衔接仍需人工判断。
 - `atlas-pack/` 单页上限 4096×4096，每件四周各 2 px 透明留缝，不旋转。`engine-export/` 中 rect 或 region 为 x,y,w,h。Unity 使用左下坐标、border 左下右上，其他两种使用左上坐标和具名边距。文件路径以 delivery 为根。JSON 只是交接协议，非引擎原生文件、导入器或实机验收。
+
+## 从改版到交接
+
+- `python -X utf8 art.py impact ../old/contract.json ../batch/contract.json`：两个目录分别放置各自 sheet.png。只读比较同项目版本，可用于未审核草稿。changed_pixels 比较组件 ID、状态 ID、尺寸与槽位 RGBA 摘要，也包含新增与删除的状态；同名文件变更归属时列出该文件一次并回查新旧两方；组件、参数依赖以及直接引用页从新旧合同双向收集。画布、安全区或入口变化要求全页回看；版本号或未使用像素变化可能只改变 source_changed。review_matches 只检查新摘要和复核依据，不代表所有页面已批准。没有覆盖的行为、翻译、隐式依赖要单查。
+- 页面和组件审核完成后，可用 `python -X utf8 art.py batch-build ../batch/contract.json` 代替 sprite-split 到 delivery-check 的手工串联。先核对已有的预览和所有已存在阶段，未登记文件、任一文件不匹配即停止。再逐阶段补缺，不会重写原件。中途断电后先检查磁盘和目录，再在串行独占条件下重跑；不是多进程事务。
+- `python -X utf8 art.py handoff-zip ../batch/contract.json`：先复验整个 delivery，再从同一输入复建开发所需四个子目录：sprite-split、asset-manifest、atlas-pack、engine-export。只打包这四项，不带预览、源合图、原始合同、审核文本或九切压力图。清单仍含项目代号、页面与状态名、源框、摘要和实际资产，只能给获授权的开发者。清单的 source 是来源记录，不是要求收件人读取的文件。
+- `python -X utf8 art.py handoff-check ../batch/contract.json`：在构建端核对批次旁的 handoff.zip，按固定路径、时间戳和顺序重新生成比对，拒绝缺失、错版或重压缩的包。不同构建环境可能生成不同字节。发送前记录 SHA256，收件人比对传输结果。只有实际引擎验证后才能说已接入。不要把交付包、合同或项目摘要提交给通用仓库。
+
+典型复验：只改购买按钮按下态，先看所有使用它的页面，再对照同一按钮常态与禁用态的基准线；改的是共享色值时，即使图片尚未重画，也要逐一核实受影响的使用页。测试工程不等于真实美术验收。
 
 流程研究参考：[Game UI Design Workflow](https://github.com/guiguiyan930-source/game-ui-design-workflow/tree/1ec604638dd1a27198576206eb3e47632725a078)。本库独立实现，采用显式坐标绑定状态，未引入外部脚本与案例资产。

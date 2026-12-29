@@ -1,7 +1,7 @@
 ---
 name: game-icon
 description: Use when 需要功能图标、道具、系列变体与品质辨识。
-version: 0.9.8
+version: 1.0.0
 author: Game Art Director
 license: Proprietary
 metadata:

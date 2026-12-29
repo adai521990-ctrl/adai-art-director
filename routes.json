@@ -190,7 +190,9 @@
     "合同检查",
     "项目接手",
     "交付检查",
-    "contract-check"
+    "contract-check",
+    "批次构建",
+    "batch-build"
   ],
   "game-design-tokens": [
     "设计参数",
@@ -218,7 +220,10 @@
     "组件复用",
     "组件状态",
     "组件清单",
-    "component-check"
+    "component-check",
+    "改版影响",
+    "影响分析",
+    "impact"
   ],
   "asset-production": [
     "资产生产",
@@ -259,6 +264,10 @@
     "交付检查",
     "引擎清单",
     "delivery-check",
-    "engine-export"
+    "engine-export",
+    "开发交付包",
+    "交付打包",
+    "handoff-zip",
+    "handoff-check"
   ]
 }

@@ -35,6 +35,7 @@ class Design(unittest.TestCase):
         self.check('layout', s, 1)
         s['overlaps'][0]['reason'] = ' '
         self.check('layout', s, 2)
+        s['overlaps'][0]['reason'] = '压住衣角交代前景'
         s['overlaps'][0]['front'] = 'missing'
         self.check('layout', s, 2)
 
@@ -81,7 +82,7 @@ class Design(unittest.TestCase):
             self.assertEqual(0, proc.returncode, proc.stderr)
             self.assertEqual(len(list(dest.glob('skills/*/SKILL.md'))), 29)
             for path in dest.glob('skills/*/SKILL.md'):
-                self.assertIn('version: 0.9.8', path.read_text(encoding='utf8'))
+                self.assertIn('version: 1.0.0', path.read_text(encoding='utf8'))
             for filename in ('templates/variants.json','templates/layers.json','templates/reference.md',
                              'templates/style-review.md','evaluations/design-errors.md','knowledge/compositions.md'):
                 self.assertTrue((dest/filename).is_file(), filename)

@@ -1,7 +1,7 @@
 ---
 name: nine-slice-design
 description: Use when 确认边距、检查框体伸缩与拼接问题时使用。
-version: 0.9.8
+version: 1.0.0
 author: Game Art Director
 license: Proprietary
 metadata:

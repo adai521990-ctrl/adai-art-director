@@ -1,7 +1,7 @@
 ---
 name: art-contract
 description: Use when 项目接手、锁需求、交付检查时，固定唯一版本。
-version: 0.9.8
+version: 1.0.0
 author: Game Art Director
 license: Proprietary
 metadata:
@@ -20,3 +20,4 @@ metadata:
 交付前跑 delivery-check，分列像素一致、状态复核、真机、用户验收。反例：探索稿被选为方向，不等于页面或切片可量产。工具不识别签字真假；参见 knowledge/production.md。
 
 命令均追加私有批次的 contract.json 路径，字段和执行顺序见 knowledge/production.md。
+新批经人工核准并保留 sprite-preview 后，`art.py batch-build` 批量复建并核对后续阶段。不能代签，不能把跨批次摘要当作许可。仅为探索或修订草案时不执行。

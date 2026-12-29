@@ -1,7 +1,7 @@
 ---
 name: engine-handoff
 description: Use when 打图集、准备开发清单、复核实际交付时使用。
-version: 0.9.8
+version: 1.0.0
 author: Game Art Director
 license: Proprietary
 metadata:
@@ -20,3 +20,4 @@ metadata:
 `delivery-check` 在相同环境复建并逐文件比对，漏件、额外文件、错版要回原输入查。真机核锚点、贴图采样、状态切换、最长文字及九切四角。清单输出、程序导入和真机验收是不同结果；未见引擎实测只写“交接数据已核”。
 
 命令均追加私有批次的 contract.json 路径，字段和执行顺序见 knowledge/production.md。
+确认 delivery-check 成功后，`art.py handoff-zip` 仅打包图集、单件、资产清单和目标引擎 JSON。`handoff-check` 在构建机用同一批次复验。先核对接收方和授权，交接包含项目资产，绝不推到通用仓库。对方收到后核 SHA256，再核实际引擎。

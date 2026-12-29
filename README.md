@@ -1,8 +1,34 @@
-# Game Art Director · 综合游戏美术工作流 v0.9.8
+# Game Art Director · 综合游戏美术工作流 v1.0.0
 
 **把不同项目踩过的坑变成下一次能复验的做法。** 这是本地优先的技能库和辅助工具，不是图像生成模型。可以不联网、不接入付费绘图接口使用。通用仓库只含方法、去标识案例、模板、评测与代码。项目原图、索引、底稿、审批证据和凭据不随发布包分发。
 
-## v0.9.8 资产生产演练
+## 1.0 的交付流程
+
+改动一个按钮，哪些页面需要重看？源稿确认后，怎么避免把审核资料一起发给开发？1.0 把这两件事串起来。工具默认留在本机，不联网、不自动批准、不上传素材。
+
+|阶段|命令|结果|
+|---|---|---|
+|版本对比|`impact 旧合同 新合同`|对照两份合图、组件、参数及页面，列出需回看的直接引用|
+|批量构建|`batch-build 合同`|要求已确认的预览和当前摘要，检查既有文件后补齐缺失阶段并复验|
+|开发包|`handoff-zip 合同`|只将交付白名单中的产物写入批次目录下的 handoff.zip|
+|复核|`handoff-check 合同`|重新核对整个批次和开发包，返回 SHA256、文件数和批次摘要|
+
+```sh
+python -m pip install -r requirements.txt
+python -X utf8 art.py --version
+python -X utf8 demo.py ../sample-shop
+python -X utf8 art.py batch-build ../sample-shop/contract.json
+python -X utf8 art.py handoff-zip ../sample-shop/contract.json
+python -X utf8 art.py handoff-check ../sample-shop/contract.json
+python -X utf8 demo.py ../sample-badges --scenario badges
+python -X utf8 art.py handoff-zip ../sample-badges/contract.json
+```
+
+两种演练只用脚本生成的测试形状：竖屏商店包含可切片三态控件和三个目标引擎；横屏成就页只交 Cocos 两个不可切状态。不要将样例的审核记录用于生产。源代码 ZIP 不含任何真实素材；`handoff.zip` 则是**项目私有开发文件**，不是可以公开的源码包。
+
+**从 0.9.8 升级**：沿用 schema 1 合同，不改历史原件；固定 Python 与 Pillow 环境后复查旧批次。`plan`（非盲测）、检索和反馈需要显式设置外置 `GAD_DATA`。没有旧数据时可在 Git Bash 执行 `export GAD_DATA="$HOME/.gad-private"`，PowerShell 用 `$env:GAD_DATA = "$HOME/.gad-private"`。旧库先停写、备份核对再指定原有外部目录；不自动迁移或合并。无需数据库的命令可独立使用。
+
+## 资产生产演练
 
 安装依赖后执行 `python -X utf8 demo.py ../synthetic-batch-01`，新建独立合成演练目录，一次跑通十项命令。查看 `delivery/sprite-preview/proof.png`、`delivery/nine-slice/` 和 `delivery/atlas-pack/atlas.png`。脚本不读取项目图片。真实制作**不要**用演练审批，复制 `templates/contract.json` 到私有批次，按 [生产手册](knowledge/production.md) 分步操作。
 
@@ -60,7 +86,7 @@ python -X utf8 art.py inventory "素材目录"
 
 - 代号以小写英文字母开头，后接小写、数字、下划线或短横线。每个代号单独重建，**每次列出要保留的全部目录**。串行扫描 PNG/JPG/WebP 首帧，坏图或空集不会替换旧索引。移动、改动或新增文件后重建。丢失或时间/大小改变的旧记录默认略过。不要索引整块磁盘。
 - 文本检索按文件名与相对子路径的连续双字重合；图像检索按低分辨率 RGB 和灰度边缘差排序，距离越小越接近。两者并用先筛名称，再按相关度与距离排序，最多六项。不是语义向量模型，不能判断来源、授权或美术质量。`inventory` 统计尺寸、Alpha、相同 RGBA 像素和损坏项，不移动文件。
-- SQLite 数据默认在工具同级 `.local/local.db`。跨版本共用时，把环境变量 `GAD_DATA` 指向本机同一个私有数据目录；每个信任域用独立目录。代号是逻辑过滤，不是访问权限。不要同步在线 SQLite 或提交包含路径的输出。
+- SQLite 不再默认写入工具目录。未指定私有目录或指定到工具内部时拒绝打开数据库。跨版本共用时，把环境变量 `GAD_DATA` 指向本机同一个私有数据目录；每个信任域用独立目录。代号是逻辑过滤，不是访问权限。不要同步在线 SQLite 或提交包含路径的输出。
 
 ## 改图与评审
 
@@ -86,9 +112,9 @@ python -X utf8 art.py review demo ID retired "被哪条新规则替代"
 
 ## 部署与同步
 
-1. 仓库是编辑区，用户本人名下用空的**私有** GitHub 仓库托管，推前检查 `git ls-files` 和差异。绝不提交本地数据库、项目路径、对话、授权信息和原图。私有仓库也不例外。
+1. 仓库只托管通用方法和代码，推前检查 `git ls-files` 和差异。绝不提交本地数据库、项目路径、对话、授权信息和原图。私有仓库也不例外。
 2. 发布前重新确认实际仓库名、所有者及可见性。旧地址可能重定向；本地升级不等于授权对外发布。不强推、不自动同步或更改可见性。
-3. 其他机器使用 `git clone`，后续 `git fetch --tags`，核对审核过的提交再切换。运行测试后用 `python release.py ../releases/v0.9.8` 导出独立运行目录，不覆盖不同内容。新版本用新目录，回滚只切回原目录。发行目录含运行工具和手册，不含测试和维护脚本，开发请用完整源码。
+3. 其他机器使用 `git clone`，后续 `git fetch --tags`，核对审核过的提交再切换。运行测试后用 `python release.py ../releases/v1.0.0` 导出独立运行目录，不覆盖不同内容。新版本用新目录，回滚只切回原目录。发行目录含运行工具和手册，不含测试和维护脚本，开发请用完整源码。
 4. Hermes 在该 Agent 的 `skills.external_dirs` 列表追加发布目录下的 `skills`，保留其余条目；重开会话检查 `hermes skills list --enabled-only`。每个 Agent 单独授权配置。外部目录不天然只读，需要权限隔离时用文件系统 ACL。不要直接编辑发布目录，分发不意味着实时更新。
 
 ## 可选风格包（独立于核心版本）
@@ -102,7 +128,7 @@ python -X utf8 art.py review demo ID retired "被哪条新规则替代"
 
 这两个目录可分别作为独立的纯文字 Skill 安装，或直接阅读对应文件。它们不依赖项目图片和私有索引。对照试题：同一个补给箱，固定机位、开合和大小，去色后能否仅靠轮廓、截面、材质和光带区分两套风格？如果只能靠换色区分，应回到形体。只借一种材质时，保护其他维度；明确需要两套对照才分别制作。
 
-风格包单独分发，不改动核心 v0.9.8 的 `release.py` 清单和 `plan` 工种推荐。仅安装核心不会自动带入风格包。维护时只纳入脱敏文字方法，禁止收录项目图、图片链接、内嵌预览、索引及特征数据。
+风格包单独分发，不改动核心 v1.0.0 的 `release.py` 清单和 `plan` 工种推荐。仅安装核心不会自动带入风格包。维护时只纳入脱敏文字方法，禁止收录项目图、图片链接、内嵌预览、索引及特征数据。
 
 ## 设计专项入口
 

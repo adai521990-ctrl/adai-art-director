@@ -1,7 +1,7 @@
 ---
 name: asset-production
 description: Use when 批准页面要拆件、建立资源清单或准备无字底板时使用。
-version: 0.9.8
+version: 1.0.0
 author: Game Art Director
 license: Proprietary
 metadata:

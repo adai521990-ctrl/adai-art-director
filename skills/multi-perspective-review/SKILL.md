@@ -1,7 +1,7 @@
 ---
 name: multi-perspective-review
 description: Use when 重点稿盲评、多视角走查或验收。分离职责和证据。
-version: 0.9.8
+version: 1.0.0
 author: Game Art Director
 license: Proprietary
 metadata:

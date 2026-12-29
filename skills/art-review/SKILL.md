@@ -1,7 +1,7 @@
 ---
 name: art-review
 description: Use when 审查游戏视觉、可用性与交付。先列硬错与证据。
-version: 0.9.8
+version: 1.0.0
 author: Game Art Director
 license: Proprietary
 metadata:

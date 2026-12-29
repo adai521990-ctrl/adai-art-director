@@ -1,7 +1,7 @@
 ---
 name: creative-divergence
 description: Use when 新方向探索、多方案或大改版。比较结构，避免只换皮。
-version: 0.9.8
+version: 1.0.0
 author: Game Art Director
 license: Proprietary
 metadata:

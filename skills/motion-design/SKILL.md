@@ -1,7 +1,7 @@
 ---
 name: motion-design
 description: Use when 设计游戏 UI 动效、状态切换与反馈。先保证行为可中断。
-version: 0.9.8
+version: 1.0.0
 author: Game Art Director
 license: Proprietary
 metadata:

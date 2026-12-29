@@ -1,7 +1,7 @@
 ---
 name: sprite-processing
 description: Use when 从无字合图切出有明确名称和状态的独立 PNG。
-version: 0.9.8
+version: 1.0.0
 author: Game Art Director
 license: Proprietary
 metadata:

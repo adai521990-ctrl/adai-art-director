@@ -5,8 +5,8 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageOps, ImageFilter
 
 ROOT = Path(__file__).resolve().parent
-DATA = Path(os.getenv('GAD_DATA', ROOT/'.local')).resolve()
-VERSION = '0.9.8'
+DATA = Path(os.environ['GAD_DATA']).resolve() if os.getenv('GAD_DATA') else None
+VERSION = '1.0.0'
 
 def read(p):
     return json.loads(p.read_text(encoding='utf-8-sig'))
@@ -170,8 +170,19 @@ def project(x):
     return x
 
 def db():
+    if DATA is None or DATA.is_relative_to(ROOT):
+        raise ValueError('set GAD_DATA to a private directory outside the tool folder')
     DATA.mkdir(parents=True,exist_ok=True)
-    con=sqlite3.connect(DATA/'local.db',timeout=12)
+    path = DATA/'local.db'
+    try:
+        meta = path.lstat()
+    except FileNotFoundError:
+        pass
+    else:
+        if (not stat.S_ISREG(meta.st_mode) or meta.st_nlink != 1 or
+                getattr(meta, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
+            raise ValueError('GAD_DATA expects a plain private database')
+    con=sqlite3.connect(path,timeout=12)
     con.row_factory=sqlite3.Row
     con.execute('CREATE TABLE IF NOT EXISTS images (project, path, name, stamp, features, PRIMARY KEY(project,path))')
     return con
@@ -350,6 +361,8 @@ def inventory(a):
 
 def main():
     parser = argparse.ArgumentParser(description='Game Art Director '+VERSION)
+    parser.add_argument('--version', action='version', version=VERSION)
+    parser.add_argument('--version-json', action='version', version=json.dumps({'version': VERSION, 'contract_schema': 1}))
     sub = parser.add_subparsers(required=True)
     def command(name, fn):
         p = sub.add_parser(name,help=fn.__doc__ or name)
@@ -377,7 +390,9 @@ def main():
     command('bench',bench)
     command('inventory',inventory).add_argument('folder',type=Path)
     import production
-    for op in production.COMMANDS:
+    p=command('impact',production.impact)
+    p.add_argument('previous',type=Path);p.add_argument('current',type=Path)
+    for op in production.COMMANDS + production.BATCH_COMMANDS:
         p=command(op,production.run);p.set_defaults(stage=op);p.add_argument('file',type=Path)
     a=parser.parse_args()
     try:

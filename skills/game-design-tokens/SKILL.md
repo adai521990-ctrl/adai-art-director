@@ -1,7 +1,7 @@
 ---
 name: game-design-tokens
 description: Use when 定义项目参数、判断画风漂移，区分数据与艺术判断。
-version: 0.9.8
+version: 1.0.0
 author: Game Art Director
 license: Proprietary
 metadata:

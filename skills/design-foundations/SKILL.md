@@ -1,7 +1,7 @@
 ---
 name: design-foundations
 description: Use when 需要推导造型、构图、节奏与排版。先做去装饰检查。
-version: 0.9.8
+version: 1.0.0
 author: Game Art Director
 license: Proprietary
 metadata:

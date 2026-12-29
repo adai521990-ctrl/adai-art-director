@@ -4,6 +4,7 @@ import json
 import math
 import re
 import stat
+import zipfile
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -326,6 +327,51 @@ def publish(root, stage, *args):
             work.rename(dest)
 
 
+def build(root, *args):
+    """Require the exact proof; preflight all existing stages before adding missing ones."""
+    plain(root, True)
+    present = {f.name for f in root.iterdir()}
+    need('sprite-preview' in present and present <= set(STAGES), 'expected sprite-preview and known stages')
+    with TemporaryDirectory(dir=root.parent) as tmp:
+        for stage in STAGES:
+            work = Path(tmp)/stage
+            render(stage, work, *args)
+            if stage in present:
+                same_stage(root/stage, work)
+        for stage in STAGES:
+            if stage not in present:
+                (Path(tmp)/stage).rename(root/stage)
+
+
+BATCH_COMMANDS = ('batch-build', 'handoff-zip', 'handoff-check')
+PACKAGE_STAGES = ('sprite-split', 'asset-manifest', 'atlas-pack', 'engine-export')
+
+
+def archive_batch(root, create, *args):
+    """Package regenerated copies, never arbitrary user files. Verify a local ZIP without extraction."""
+    dest = root.parent/'handoff.zip'
+    with TemporaryDirectory(dir=root.parent) as tmp:
+        work = Path(tmp)/'expected.zip'
+        with zipfile.ZipFile(work, 'x') as z:
+            for stage in PACKAGE_STAGES:
+                folder = Path(tmp)/stage
+                render(stage, folder, *args)
+                for item in sorted(folder.iterdir()):
+                    entry = zipfile.ZipInfo(stage+'/'+item.name)
+                    entry.create_system = 3
+                    entry.external_attr = 0o100644 << 16
+                    z.writestr(entry, item.read_bytes())
+            count = len(z.namelist())
+        expected = work.read_bytes()
+        if create and not (dest.exists() or dest.is_symlink()):
+            with dest.open('xb') as f:
+                f.write(expected)
+        plain(dest)
+        need(dest.stat().st_size == len(expected) and dest.read_bytes() == expected,
+             'handoff.zip mismatch; preserve it and use a new batch')
+        return dict(package=dest.name, packed_files=count, sha256=hashlib.sha256(expected).hexdigest())
+
+
 def verify(root, *args):
     plain(root, True)
     need({f.name for f in root.iterdir()} == set(STAGES), 'missing or extra delivery stage')
@@ -339,11 +385,59 @@ def verify(root, *args):
     return count
 
 
+def contract(path):
+    plain(path)
+    s = json.loads(path.read_text(encoding='utf-8-sig'), object_pairs_hook=unique,
+                   parse_constant=finite_float, parse_float=finite_float)
+    return s
+
+
+def snapshot(path):
+    spec = contract(path)
+    pending = screens(spec)
+    tokens(spec['tokens'])
+    rows = components(spec)
+    _, digest = load_sheet(path.resolve().parent/'sheet.png', spec, rows)
+    pixels = {key: (row['component'], row['state'], row['size'], row['rgba_sha256'])
+              for key, row in rows.items()}
+    return spec, pending, pixels, digest
+
+
+def changed(a, b):
+    return {k for k in a.keys() | b.keys() if a.get(k) != b.get(k)}
+
+
+def impact(a):
+    """Compare two private source batches; list direct review targets without approving."""
+    old, _, before, first = snapshot(a.previous)
+    new, pending, after, last = snapshot(a.current)
+    need(old['project'] == new['project'], 'different project')
+    pixels = changed(before, after)
+    params = changed(old['tokens'], new['tokens'])
+    parts = changed(objects(old['components']), objects(new['components']))
+    pages = changed(objects(old['screens']), objects(new['screens']))
+    canvas = any(old[k] != new[k] for k in ('canvas', 'safe', 'entry'))
+    for spec in (old, new):
+        for key, item in components(spec).items():
+            if key in pixels:
+                parts.add(item['component'])
+        for item in spec['components']:
+            if params.intersection(item['uses']):
+                parts.add(item['id'])
+    for spec in (old, new):
+        for page in spec['screens']:
+            if canvas or parts.intersection(page['components']):
+                pages.add(page['id'])
+    return dict(project=new['project'], revisions=[old['revision'], new['revision']],
+                changed_pixels=sorted(pixels), tokens=sorted(params), components=sorted(parts),
+                screens=sorted(pages), pending=pending, source_changed=first != last,
+                engines_changed=old['engines'] != new['engines'],
+                review_matches=new['review']['digest'] == last and bool(new['review']['evidence'].strip()))
+
+
 def run(a):
     """Check a production contract or build a local handoff stage."""
-    plain(a.file)
-    s = json.loads(a.file.read_text(encoding='utf-8-sig'), object_pairs_hook=unique,
-                   parse_constant=finite_float, parse_float=finite_float)
+    s = contract(a.file)
     report = dict(pending=screens(s), errors=[])
     if a.stage == 'contract-check':
         return report
@@ -363,8 +457,12 @@ def run(a):
     if a.stage != 'sprite-preview':
         need(s['review']['digest'] == digest, 'missing or stale review digest')
         text(s['review']['evidence'])
-    if a.stage == 'delivery-check':
+    if a.stage == 'batch-build':
+        build(root, s, rows, images, digest)
+    if a.stage == 'delivery-check' or a.stage in BATCH_COMMANDS:
         report['verified_files'] = verify(root, s, rows, images, digest)
+        if a.stage in ('handoff-zip', 'handoff-check'):
+            report.update(archive_batch(root, a.stage == 'handoff-zip', s, rows, images, digest))
     else:
         publish(root, a.stage, s, rows, images, digest)
     return report

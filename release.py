@@ -33,7 +33,7 @@ def export(target):
     for name in sorted(names):
         ref='skills/'+name+'/SKILL.md'
         text=(ROOT/ref).read_text(encoding='utf8')
-        if not text.startswith('---\nname: '+name+'\n') or 'version: 0.9.8' not in text or '## When to Use' not in text:
+        if not text.startswith('---\nname: '+name+'\n') or 'version: 1.0.0' not in text or '## When to Use' not in text:
             raise ValueError('metadata mismatch '+name)
         files.append(ref)
     if any((ROOT/f).resolve()!=ROOT/f for f in files):
