@@ -1,0 +1,26 @@
+{
+  "brief": "同一组奖励，固定价格和操作，仅改上半区",
+  "variants": [
+    {
+      "id": "人物邀请",
+      "skeleton": "stage",
+      "anchor": "left",
+      "flow": "diagonal",
+      "depth": "breakout"
+    },
+    {
+      "id": "信物对切",
+      "skeleton": "split",
+      "anchor": "right",
+      "flow": "across",
+      "depth": "layered"
+    },
+    {
+      "id": "奖励揭晓",
+      "skeleton": "radial",
+      "anchor": "center",
+      "flow": "outward",
+      "depth": "flat"
+    }
+  ]
+}

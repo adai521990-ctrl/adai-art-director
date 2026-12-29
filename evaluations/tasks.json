@@ -68,5 +68,61 @@
     "module": "image-editing",
     "case": "C06",
     "reject": "用棋盘预览冒充透明"
+  },
+  {
+    "id": "D01",
+    "task": "人物破框挡手势",
+    "module": "spatial-composition",
+    "case": "D01",
+    "reject": "把装饰边界当成动作保护边界"
+  },
+  {
+    "id": "D02",
+    "task": "多方案只换色",
+    "module": "creative-divergence",
+    "case": "D02",
+    "reject": "颜色替代了构图探索"
+  },
+  {
+    "id": "D03",
+    "task": "结算主次不清",
+    "module": "visual-hierarchy",
+    "case": "D03",
+    "reject": "光环第一眼比结果更强"
+  },
+  {
+    "id": "D04",
+    "task": "道具贴纸感太强",
+    "module": "art-integration",
+    "case": "D04",
+    "reject": "透明边缘正确，但接点和受光不合"
+  },
+  {
+    "id": "D05",
+    "task": "拆解参考只借光",
+    "module": "reference-analysis",
+    "case": "D05",
+    "reject": "未区分要借的效果和要锁的身份"
+  },
+  {
+    "id": "D06",
+    "task": "造型语言不统一",
+    "module": "design-languages",
+    "case": "D06",
+    "reject": "同色控件倒角和侧面各自为政"
+  },
+  {
+    "id": "D07",
+    "task": "盲评被自述影响",
+    "module": "multi-perspective-review",
+    "case": "D07",
+    "reject": "先读作者解释才找到操作"
+  },
+  {
+    "id": "D08",
+    "task": "领奖动效连点",
+    "module": "motion-design",
+    "case": "D08",
+    "reject": "把按下演成已到账"
   }
 ]

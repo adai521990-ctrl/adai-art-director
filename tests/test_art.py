@@ -93,7 +93,7 @@ class Art(unittest.TestCase):
         self.assertTrue(z['examples'])
         self.assertEqual([],self.runcli('plan','demo','盲测排行')['hits'])
         self.assertEqual(1,self.runcli('prompt','大色块')['prompt'].count('保持高清。'))
-        self.assertEqual(10,self.runcli('bench')['passed'])
+        self.assertEqual(18,self.runcli('bench')['passed'])
     def test_inventory(self):
         Image.open(self.img).convert('RGB').save(self.tmp/'copy.png')
         (self.tmp/'broken.png').write_bytes(b'not an image')
@@ -160,6 +160,6 @@ class Art(unittest.TestCase):
         (folder/'.local').mkdir()
         (folder/'.local/local.db').touch()
         sync()
-        self.assertEqual(13,len(list(folder.glob('skills/*/SKILL.md'))))
+        self.assertEqual(21,len(list(folder.glob('skills/*/SKILL.md'))))
         f=folder/'skills/art-director/SKILL.md';f.write_bytes(b'local edit');sync(1)
         self.assertEqual(f.read_bytes(),b'local edit')

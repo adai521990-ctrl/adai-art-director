@@ -1,6 +1,23 @@
-# Game Art Director · 综合游戏美术工作流 v0.9.0
+# Game Art Director · 综合游戏美术工作流 v0.9.5
 
 **把不同项目踩过的坑变成下一次能复验的做法。** 这是本地优先的技能库和辅助工具，不是图像生成模型。可以不联网、不接入付费绘图接口使用。通用仓库只含方法、去标识案例、模板、评测与代码。项目原图、索引、底稿、审批证据和凭据不随发布包分发。
+
+## v0.9.5 先试一遍
+
+完整 ZIP 解压后包含 21 个核心技能、两个独立风格包、源码与测试。只看手册可跳过 Python。使用检索或反馈前，先将环境变量 `GAD_DATA` 指向仓库之外、当前用户私有的目录；示例用演练数据，禁止把实际项目图、索引和反馈写入发布目录。
+
+- 构图：`python -X utf8 art.py compare templates/variants.json`。以同一奖励入口为例，逐对列出空间结构差异，忽略颜色、纹样和自由说明。`same` 表示四个标签相同，`one-axis` 提醒人工判断单一变化是否足够。只适用于结构探索，不审同构配色稿，不读取像素。
+- 层叠：`python -X utf8 art.py layout templates/layers.json`。示例穗带只压衣角，进入 `review` 等目视复查。把穗带左边移到 120、上边移到 200，会撞到握持和留空区；将其角色改为 action 仍会报告 overlap。不要为了通过把控件标成装饰。
+- 试读：`python -X utf8 art.py plan demo '新界面多方案，处理主次和贴纸感' --blind`。不检索历史，输出专项建议。实战按当前任务取舍，不强制多张成图、外部搜索或并发评审。
+- 纸面练习：按 `knowledge/compositions.md` 选择骨架，`templates/reference.md` 和 `templates/style-review.md` 分别记录取舍与复验。`evaluations/design-errors.md` 是人工推演题，未纳入机器得分。
+
+### 布局与构图数据约定
+
+布局使用整数像素和半开矩形 `[左,上,右,下]`。`elements` 中的 `id` 唯一，`box` 必填，`role` 默认 generic，`z` 默认 0，越大越靠前；同层不放行。默认所有对象必须在安全区内且相互分离。`overlaps` 每对仅一条，填写 `front`、`back`、`reason`，引用实际相交对象。只有双方均为 art 或 decor 且层序正确才列入 `review`；text、price、action、hitbox、generic 不豁免。文字穿插可拆出非文字装饰层。不要把同一按钮的字、底、触控区当互斥兄弟；热区另列一份检查。
+
+`protected` 是禁盖矩形，含独立 `id`、`box`。指定 `owner` 时矩形必须完全在所属元素内，且仅该元素自身豁免。保守查所有其他对象，即使 z 较低也报告，复杂遮罩需分层拆框或目视。无 owner 就是全局留空。它不替代 `qa --base` 像素差分。`review` 非空不等于验收；几何通过时命令仍返回 0，发现硬错误返回 1，声明非法返回 2。
+
+构图文件顶层 `variants` 至少两项，`id` 唯一。字段：`skeleton` 舞台 stage、环形 radial、分割 split、叠卡 stack、框景 frame、网格 grid、列表 list、路径 path；`anchor` 取 left/center/right/top/bottom/distributed；`flow` 取 down/across/diagonal/inward/outward/loop；`depth` 取 flat/layered/breakout。保持同一功能、画幅与状态；对照任务可加 brief。程序仅比较自报标签，不判断画面是否真的不同。
 
 ## 从一句需求开始
 
@@ -56,8 +73,8 @@ python -X utf8 art.py review demo ID retired "被哪条新规则替代"
 ## 部署与同步
 
 1. 仓库是编辑区，用户本人名下用空的**私有** GitHub 仓库托管，推前检查 `git ls-files` 和差异。绝不提交本地数据库、项目路径、对话、授权信息和原图。私有仓库也不例外。
-2. 用系统凭据管理器或 GitHub CLI 在本机授权。确认目标为空且可见性 private 后才执行 `git remote add origin <已核对的私有地址>`，`git push -u origin main` 和 `git push origin v0.9.0`。用 `git ls-remote origin refs/heads/main refs/tags/v0.9.0` 对照本地提交。远端已有内容时先审差异，不强推。脚本不自动创建、上传或接收远程代码。
-3. 其他机器使用 `git clone`，后续 `git fetch --tags`，核对审核过的提交再切换。运行测试后用 `python release.py ../releases/v0.9.0` 导出独立运行目录，不覆盖不同内容。新版本用新目录，回滚只切回原目录。发行目录含运行工具和手册，不含测试和维护脚本，开发请用完整源码。
+2. 发布前重新确认实际仓库名、所有者及可见性。旧地址可能重定向；本地升级不等于授权对外发布。不强推、不自动同步或更改可见性。
+3. 其他机器使用 `git clone`，后续 `git fetch --tags`，核对审核过的提交再切换。运行测试后用 `python release.py ../releases/v0.9.5` 导出独立运行目录，不覆盖不同内容。新版本用新目录，回滚只切回原目录。发行目录含运行工具和手册，不含测试和维护脚本，开发请用完整源码。
 4. Hermes 在该 Agent 的 `skills.external_dirs` 列表追加发布目录下的 `skills`，保留其余条目；重开会话检查 `hermes skills list --enabled-only`。每个 Agent 单独授权配置。外部目录不天然只读，需要权限隔离时用文件系统 ACL。不要直接编辑发布目录，分发不意味着实时更新。
 
 ## 可选风格包（独立于核心版本）
@@ -71,7 +88,16 @@ python -X utf8 art.py review demo ID retired "被哪条新规则替代"
 
 这两个目录可分别作为独立的纯文字 Skill 安装，或直接阅读对应文件。它们不依赖项目图片和私有索引。对照试题：同一个补给箱，固定机位、开合和大小，去色后能否仅靠轮廓、截面、材质和光带区分两套风格？如果只能靠换色区分，应回到形体。只借一种材质时，保护其他维度；明确需要两套对照才分别制作。
 
-风格包单独分发，不改动核心 v0.9.0 的 `release.py` 清单和 `plan` 工种推荐。仅安装核心不会自动带入风格包。维护时只纳入脱敏文字方法，禁止收录项目图、图片链接、内嵌预览、索引及特征数据。
+风格包单独分发，不改动核心 v0.9.5 的 `release.py` 清单和 `plan` 工种推荐。仅安装核心不会自动带入风格包。维护时只纳入脱敏文字方法，禁止收录项目图、图片链接、内嵌预览、索引及特征数据。
+
+## 设计专项入口
+
+|设计阶段|读什么|应得到什么|
+|---|---|---|
+|收集与约束|reference-analysis / design-languages|只借什么、保护什么、共同截面与可变项|
+|发散与收敛|spatial-composition / creative-divergence / visual-hierarchy|视线路径、成对差异、焦点与约束|
+|落地|art-integration / motion-design|接触、光向、叠压及反馈与中断方案|
+|验收|multi-perspective-review|各视角的可验证错因和未验证项|
 
 ## 模块入口
 

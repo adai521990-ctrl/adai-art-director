@@ -1,7 +1,7 @@
 ---
 name: art-learning
 description: Use when 需要复盘用户纠正、积累案例或修订规则。
-version: 0.9.0
+version: 0.9.5
 author: Game Art Director
 license: Proprietary
 metadata:

@@ -1,7 +1,7 @@
 ---
 name: character-art
 description: Use when 需要人物、武将、立绘或动作修正。检查身份与受力。
-version: 0.9.0
+version: 0.9.5
 author: Game Art Director
 license: Proprietary
 metadata:

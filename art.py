@@ -6,7 +6,7 @@ from PIL import Image, ImageChops, ImageOps, ImageFilter
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.getenv('GAD_DATA', ROOT/'.local')).resolve()
-VERSION = '0.9.0'
+VERSION = '0.9.5'
 
 def read(p):
     return json.loads(p.read_text(encoding='utf-8-sig'))
@@ -48,30 +48,121 @@ def qa(a):
     return report
 
 
+def label(value):
+    if not isinstance(value, str) or not value.strip() or value != value.strip():
+        raise ValueError('expected nonempty trimmed text')
+    return value
+
+
+def rect(coords, size):
+    if not isinstance(coords, list) or len(coords) != 4 or any(type(n) is not int for n in coords):
+        raise ValueError('expected four integer edges')
+    return box(coords, size)
+
+
+def intersects(a, b):
+    return max(a[0], b[0]) < min(a[2], b[2]) and max(a[1], b[1]) < min(a[3], b[3])
+
+
+def records(value):
+    if not isinstance(value, list) or not all(isinstance(x, dict) for x in value):
+        raise ValueError('expected list of objects')
+    return value
+
+
 def layout(a):
-    """Check declared boxes (exclusive right/bottom), not inferred controls."""
-    spec=read(a.file)
-    size=spec['size']
-    if not isinstance(size,list) or len(size)!=2 or any(type(n) is not int or n<=0 for n in size):
+    """Check declared boxes; intentional visual overlaps still need human review."""
+    spec = read(a.file)
+    if not isinstance(spec, dict):
+        raise ValueError('expected layout object')
+    size = spec['size']
+    if not isinstance(size, list) or len(size) != 2 or any(type(n) is not int or n <= 0 for n in size):
         raise ValueError('size must be an array of two positive integers')
-    l,t,r,b=box(spec['safe'],size)
-    errors=[]; seen={}
-    for item in spec['elements']:
-        name=item['id']
-        if name in seen:
-            raise ValueError('duplicate id')
-        x,y,u,v=box(item['box'],size)
-        if not (x>=l and y>=t and u<=r and v<=b):
-            errors.append('safe:'+name)
-        for key,(i,j,k,m) in seen.items():
-            if max(i,x)<min(k,u) and max(j,y)<min(m,v):
-                errors.append('overlap:'+key+':'+name)
-        seen[name]=(x,y,u,v)
-    points=spec.get('pitch',[])
-    steps=[q-p for p,q in zip(points,points[1:])]
-    if steps and (min(steps)<=0 or len(set(steps))>1):
+    l, t, r, b = rect(spec['safe'], size)
+    errors, review, seen = [], [], {}
+    for item in records(spec['elements']):
+        name = label(item['id'])
+        role = label(item.get('role', 'generic'))
+        if name in seen or role not in ('art','decor','action','text','price','hitbox','generic'):
+            raise ValueError('duplicate id or unknown role')
+        z = item.get('z', 0)
+        if type(z) is not int:
+            raise ValueError('z must be an integer')
+        bounds = rect(item['box'], size)
+        x, y, u, v = bounds
+        if not (x >= l and y >= t and u <= r and v <= b):
+            errors.append('safe:' + name)
+        seen[name] = (bounds, role, z)
+    zones = set()
+    for zone in records(spec.get('protected', [])):
+        key = label(zone['id'])
+        if key in zones:
+            raise ValueError('duplicate protected id')
+        zones.add(key)
+        region = rect(zone['box'], size)
+        owner = zone.get('owner')
+        if owner is not None:
+            x, y, u, v = seen[label(owner)][0]
+            if not (x <= region[0] and y <= region[1] and u >= region[2] and v >= region[3]):
+                raise ValueError('protected detail outside owner')
+        for name, (bounds, _, _) in seen.items():
+            if name != owner and intersects(bounds, region):
+                errors.append('protected:' + key + ':' + name)
+    allowed = {}
+    for rule in records(spec.get('overlaps', [])):
+        front, back = label(rule['front']), label(rule['back'])
+        label(rule['reason'])
+        pair = frozenset((front, back))
+        if len(pair) != 2 or pair in allowed or not pair.issubset(seen):
+            raise ValueError('invalid overlap pair')
+        allowed[pair] = rule
+    names = list(seen)
+    for i, left in enumerate(names):
+        for right in names[i+1:]:
+            if not intersects(seen[left][0], seen[right][0]):
+                continue
+            intent = allowed.pop(frozenset((left, right)), None)
+            if (intent and {seen[left][1], seen[right][1]} <= {'art', 'decor'}
+                    and seen[intent['front']][2] > seen[intent['back']][2]):
+                review.append(intent)
+            else:
+                errors.append('overlap:' + left + ':' + right)
+    if allowed:
+        raise ValueError('stale overlap declaration')
+    points = spec.get('pitch', [])
+    if not isinstance(points, list) or any(type(p) is not int for p in points):
+        raise ValueError('pitch must be a list of integer positions')
+    steps = [q-p for p, q in zip(points, points[1:])]
+    if steps and (min(steps) <= 0 or len(set(steps)) > 1):
         errors.append('pitch')
-    return dict(errors=errors,steps=steps,boxes=len(seen))
+    return dict(errors=errors, review=review, steps=steps, boxes=len(seen))
+
+def compare(a):
+    """Compare declared composition choices, not pixels or art quality."""
+    variants = records(read(a.file)['variants'])
+    if len(variants) < 2:
+        raise ValueError('need at least two variants')
+    axes = {
+        'skeleton': ('stage','radial','split','stack','frame','grid','list','path'),
+        'anchor': ('left','center','right','top','bottom','distributed'),
+        'flow': ('down','across','diagonal','inward','outward','loop'),
+        'depth': ('flat','layered','breakout'),
+    }
+    seen, pairs, errors, review = {}, [], [], []
+    for item in variants:
+        name = label(item['id'])
+        if name in seen or any(item[k] not in choices for k, choices in axes.items()):
+            raise ValueError('duplicate id or unknown composition option')
+        for key, other in seen.items():
+            changed = [k for k in axes if other[k] != item[k]]
+            pairs.append(dict(ids=[key, name], changed=changed))
+            if not changed:
+                errors.append('same:' + key + ':' + name)
+            elif len(changed) == 1:
+                review.append('one-axis:' + key + ':' + name)
+        seen[name] = item
+    return dict(pairs=pairs, errors=errors, review=review)
+
 
 def project(x):
     if not re.fullmatch('[a-z][a-z0-9_-]{0,47}',x):
@@ -268,6 +359,7 @@ def main():
     p.add_argument('file',type=Path); p.add_argument('--size'); p.add_argument('--transparent',action='store_true')
     p.add_argument('--base',type=Path); p.add_argument('--edit')
     command('layout',layout).add_argument('file',type=Path)
+    command('compare',compare).add_argument('file',type=Path)
     p=command('index',index);p.add_argument('project',type=project);p.add_argument('folders',type=Path,nargs='+')
     p=command('find',find);p.add_argument('project',type=project);p.add_argument('query',nargs='?',default='')
     p.add_argument('--like',type=Path);p.add_argument('--limit',type=int,choices=range(1,7),default=3)

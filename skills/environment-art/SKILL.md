@@ -1,7 +1,7 @@
 ---
 name: environment-art
 description: Use when 需要场景、建筑、地图或战场原画。
-version: 0.9.0
+version: 0.9.5
 author: Game Art Director
 license: Proprietary
 metadata:

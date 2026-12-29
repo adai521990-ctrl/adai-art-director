@@ -1,7 +1,7 @@
 ---
 name: typography
 description: Use when 设计游戏艺术字、标题、字号层级和动态文字。
-version: 0.9.0
+version: 0.9.5
 author: Game Art Director
 license: Proprietary
 metadata:
