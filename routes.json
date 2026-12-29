@@ -182,5 +182,83 @@
     "入场动画",
     "连点",
     "减少动态"
+  ],
+  "art-contract": [
+    "项目契约",
+    "设计契约",
+    "美术契约",
+    "合同检查",
+    "项目接手",
+    "交付检查",
+    "contract-check"
+  ],
+  "game-design-tokens": [
+    "设计参数",
+    "设计令牌",
+    "设计变量",
+    "参数库",
+    "设计规范",
+    "token-check",
+    "design-token"
+  ],
+  "ui-system-extension": [
+    "页面地图",
+    "页面延展",
+    "界面延展",
+    "系统延展",
+    "跳转关系",
+    "页面关系",
+    "页面依赖",
+    "屏幕地图"
+  ],
+  "component-library": [
+    "组件库",
+    "控件库",
+    "通用组件",
+    "组件复用",
+    "组件状态",
+    "组件清单",
+    "component-check"
+  ],
+  "asset-production": [
+    "资产生产",
+    "资源清单",
+    "拆件",
+    "组件拆解",
+    "无文字",
+    "无字底板",
+    "资产清单",
+    "素材交付",
+    "asset-manifest"
+  ],
+  "sprite-processing": [
+    "雪碧图",
+    "语义切图",
+    "切图",
+    "合图拆分",
+    "分割组件",
+    "sprite-split",
+    "sprite-preview"
+  ],
+  "nine-slice-design": [
+    "九宫格",
+    "九切",
+    "伸缩测试",
+    "拉伸测试",
+    "9-slice",
+    "nine-slice",
+    "切片参数"
+  ],
+  "engine-handoff": [
+    "引擎交付",
+    "图集",
+    "Atlas",
+    "Cocos",
+    "Unity",
+    "Godot",
+    "交付检查",
+    "引擎清单",
+    "delivery-check",
+    "engine-export"
   ]
 }

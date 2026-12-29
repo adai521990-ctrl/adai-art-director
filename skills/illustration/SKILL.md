@@ -1,7 +1,7 @@
 ---
 name: illustration
 description: Use when 制作活动叙事插画、宣传横幅、开屏或海报。
-version: 0.9.5
+version: 0.9.8
 author: Game Art Director
 license: Proprietary
 metadata:

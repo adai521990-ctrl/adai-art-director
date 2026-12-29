@@ -1,10 +1,24 @@
-# Game Art Director · 综合游戏美术工作流 v0.9.5
+# Game Art Director · 综合游戏美术工作流 v0.9.8
 
 **把不同项目踩过的坑变成下一次能复验的做法。** 这是本地优先的技能库和辅助工具，不是图像生成模型。可以不联网、不接入付费绘图接口使用。通用仓库只含方法、去标识案例、模板、评测与代码。项目原图、索引、底稿、审批证据和凭据不随发布包分发。
 
-## v0.9.5 先试一遍
+## v0.9.8 资产生产演练
 
-完整 ZIP 解压后包含 21 个核心技能、两个独立风格包、源码与测试。只看手册可跳过 Python。使用检索或反馈前，先将环境变量 `GAD_DATA` 指向仓库之外、当前用户私有的目录；示例用演练数据，禁止把实际项目图、索引和反馈写入发布目录。
+安装依赖后执行 `python -X utf8 demo.py ../synthetic-batch-01`，新建独立合成演练目录，一次跑通十项命令。查看 `delivery/sprite-preview/proof.png`、`delivery/nine-slice/` 和 `delivery/atlas-pack/atlas.png`。脚本不读取项目图片。真实制作**不要**用演练审批，复制 `templates/contract.json` 到私有批次，按 [生产手册](knowledge/production.md) 分步操作。
+
+|专项|对应工具（art.py 子命令）|
+|---|---|
+|art-contract / ui-system-extension|contract-check：锁版本、查入口可达性与页面待批项|
+|game-design-tokens / component-library|token-check / component-check：参数类型、状态、尺寸、依赖与切片参数|
+|asset-production / sprite-processing|sprite-preview / sprite-split / asset-manifest：逐格深浅底审核、按坐标切图、生成清单|
+|nine-slice-design|nine-slice：实际伸缩并比对固定角|
+|engine-handoff|atlas-pack / engine-export / delivery-check：生成图集与交接 JSON，逐件复建核交付|
+
+这是显式槽位切图，不从任意扁平截图自动恢复原图层，不代表已完成开发接入。
+
+## 快速上手
+
+完整 ZIP 解压后包含 29 个核心技能、两个独立风格包、源码与测试。只看手册可跳过 Python。使用检索或反馈前，先将环境变量 `GAD_DATA` 指向仓库之外、当前用户私有的目录；示例用演练数据，禁止把实际项目图、索引和反馈写入发布目录。
 
 - 构图：`python -X utf8 art.py compare templates/variants.json`。以同一奖励入口为例，逐对列出空间结构差异，忽略颜色、纹样和自由说明。`same` 表示四个标签相同，`one-axis` 提醒人工判断单一变化是否足够。只适用于结构探索，不审同构配色稿，不读取像素。
 - 层叠：`python -X utf8 art.py layout templates/layers.json`。示例穗带只压衣角，进入 `review` 等目视复查。把穗带左边移到 120、上边移到 200，会撞到握持和留空区；将其角色改为 action 仍会报告 overlap。不要为了通过把控件标成装饰。
@@ -74,7 +88,7 @@ python -X utf8 art.py review demo ID retired "被哪条新规则替代"
 
 1. 仓库是编辑区，用户本人名下用空的**私有** GitHub 仓库托管，推前检查 `git ls-files` 和差异。绝不提交本地数据库、项目路径、对话、授权信息和原图。私有仓库也不例外。
 2. 发布前重新确认实际仓库名、所有者及可见性。旧地址可能重定向；本地升级不等于授权对外发布。不强推、不自动同步或更改可见性。
-3. 其他机器使用 `git clone`，后续 `git fetch --tags`，核对审核过的提交再切换。运行测试后用 `python release.py ../releases/v0.9.5` 导出独立运行目录，不覆盖不同内容。新版本用新目录，回滚只切回原目录。发行目录含运行工具和手册，不含测试和维护脚本，开发请用完整源码。
+3. 其他机器使用 `git clone`，后续 `git fetch --tags`，核对审核过的提交再切换。运行测试后用 `python release.py ../releases/v0.9.8` 导出独立运行目录，不覆盖不同内容。新版本用新目录，回滚只切回原目录。发行目录含运行工具和手册，不含测试和维护脚本，开发请用完整源码。
 4. Hermes 在该 Agent 的 `skills.external_dirs` 列表追加发布目录下的 `skills`，保留其余条目；重开会话检查 `hermes skills list --enabled-only`。每个 Agent 单独授权配置。外部目录不天然只读，需要权限隔离时用文件系统 ACL。不要直接编辑发布目录，分发不意味着实时更新。
 
 ## 可选风格包（独立于核心版本）
@@ -88,7 +102,7 @@ python -X utf8 art.py review demo ID retired "被哪条新规则替代"
 
 这两个目录可分别作为独立的纯文字 Skill 安装，或直接阅读对应文件。它们不依赖项目图片和私有索引。对照试题：同一个补给箱，固定机位、开合和大小，去色后能否仅靠轮廓、截面、材质和光带区分两套风格？如果只能靠换色区分，应回到形体。只借一种材质时，保护其他维度；明确需要两套对照才分别制作。
 
-风格包单独分发，不改动核心 v0.9.5 的 `release.py` 清单和 `plan` 工种推荐。仅安装核心不会自动带入风格包。维护时只纳入脱敏文字方法，禁止收录项目图、图片链接、内嵌预览、索引及特征数据。
+风格包单独分发，不改动核心 v0.9.8 的 `release.py` 清单和 `plan` 工种推荐。仅安装核心不会自动带入风格包。维护时只纳入脱敏文字方法，禁止收录项目图、图片链接、内嵌预览、索引及特征数据。
 
 ## 设计专项入口
 

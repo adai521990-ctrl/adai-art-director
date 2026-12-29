@@ -79,9 +79,9 @@ class Design(unittest.TestCase):
             dest = Path(tmp)/'bundle'
             proc = subprocess.run([sys.executable, str(ROOT/'release.py'), str(dest)], capture_output=True)
             self.assertEqual(0, proc.returncode, proc.stderr)
-            self.assertEqual(len(list(dest.glob('skills/*/SKILL.md'))), 21)
+            self.assertEqual(len(list(dest.glob('skills/*/SKILL.md'))), 29)
             for path in dest.glob('skills/*/SKILL.md'):
-                self.assertIn('version: 0.9.5', path.read_text(encoding='utf8'))
+                self.assertIn('version: 0.9.8', path.read_text(encoding='utf8'))
             for filename in ('templates/variants.json','templates/layers.json','templates/reference.md',
                              'templates/style-review.md','evaluations/design-errors.md','knowledge/compositions.md'):
                 self.assertTrue((dest/filename).is_file(), filename)
@@ -93,5 +93,5 @@ class Design(unittest.TestCase):
 
     def test_case_coverage(self):
         tasks = json.loads((ROOT/'evaluations/tasks.json').read_text(encoding='utf8'))
-        self.assertEqual(18, len({x['id'] for x in tasks}))
+        self.assertEqual(26, len({x['id'] for x in tasks}))
         self.assertEqual(8, len({x['module'] for x in tasks if x['id'].startswith('D')}))

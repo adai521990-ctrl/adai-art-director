@@ -1,7 +1,7 @@
 ---
 name: design-languages
 description: Use when 建立造型语言或诊断系列漂移。分清共性和允许变化。
-version: 0.9.5
+version: 0.9.8
 author: Game Art Director
 license: Proprietary
 metadata:

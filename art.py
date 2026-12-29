@@ -6,7 +6,7 @@ from PIL import Image, ImageChops, ImageOps, ImageFilter
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.getenv('GAD_DATA', ROOT/'.local')).resolve()
-VERSION = '0.9.5'
+VERSION = '0.9.8'
 
 def read(p):
     return json.loads(p.read_text(encoding='utf-8-sig'))
@@ -376,6 +376,9 @@ def main():
     p=command('prompt',prompt);p.add_argument('text');p.add_argument('--omit',action='store_true')
     command('bench',bench)
     command('inventory',inventory).add_argument('folder',type=Path)
+    import production
+    for op in production.COMMANDS:
+        p=command(op,production.run);p.set_defaults(stage=op);p.add_argument('file',type=Path)
     a=parser.parse_args()
     try:
         result=a.fn(a)

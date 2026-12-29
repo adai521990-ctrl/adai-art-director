@@ -1,7 +1,7 @@
 ---
 name: visual-hierarchy
 description: Use when 界面重点不清、过满或两个主体互抢。查第一眼与下一步。
-version: 0.9.5
+version: 0.9.8
 author: Game Art Director
 license: Proprietary
 metadata:

@@ -1,7 +1,7 @@
 ---
 name: ui-frame
 description: Use when 设计或修订游戏框体、角花和可伸缩底板。
-version: 0.9.5
+version: 0.9.8
 author: Game Art Director
 license: Proprietary
 metadata:

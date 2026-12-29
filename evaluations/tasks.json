@@ -124,5 +124,61 @@
     "module": "motion-design",
     "case": "D08",
     "reject": "把按下演成已到账"
+  },
+  {
+    "id": "P01",
+    "task": "项目契约旧版误用",
+    "module": "art-contract",
+    "case": "P01",
+    "reject": "变更后仍引用原批准范围"
+  },
+  {
+    "id": "P02",
+    "task": "设计参数引用丢失",
+    "module": "game-design-tokens",
+    "case": "P02",
+    "reject": "改参数名称未同步组件"
+  },
+  {
+    "id": "P03",
+    "task": "页面延展孤立弹窗",
+    "module": "ui-system-extension",
+    "case": "P03",
+    "reject": "没有用户操作能到达"
+  },
+  {
+    "id": "P04",
+    "task": "组件库缺禁用态",
+    "module": "component-library",
+    "case": "P04",
+    "reject": "声明状态和槽位不匹配"
+  },
+  {
+    "id": "P05",
+    "task": "资源清单文字烘焙",
+    "module": "asset-production",
+    "case": "P05",
+    "reject": "动态价格被烘进底板"
+  },
+  {
+    "id": "P06",
+    "task": "雪碧图错位",
+    "module": "sprite-processing",
+    "case": "P06",
+    "reject": "投影改变了按行识别的顺序"
+  },
+  {
+    "id": "P07",
+    "task": "伸缩测试框角变形",
+    "module": "nine-slice-design",
+    "case": "P07",
+    "reject": "拉伸区侵入角花"
+  },
+  {
+    "id": "P08",
+    "task": "引擎交付上下颠倒",
+    "module": "engine-handoff",
+    "case": "P08",
+    "reject": "混淆坐标原点与边距顺序"
   }
 ]

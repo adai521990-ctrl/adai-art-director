@@ -1,7 +1,7 @@
 ---
 name: image-generation
 description: Use when 准备游戏美术生成、图生图和迭代的输入约束。
-version: 0.9.5
+version: 0.9.8
 author: Game Art Director
 license: Proprietary
 metadata:

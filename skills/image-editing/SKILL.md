@@ -1,7 +1,7 @@
 ---
 name: image-editing
 description: Use when 修改、拆件、透明提取、修复或扩图。优先保护原件。
-version: 0.9.5
+version: 0.9.8
 author: Game Art Director
 license: Proprietary
 metadata:

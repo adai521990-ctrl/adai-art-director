@@ -1,7 +1,7 @@
 ---
 name: art-integration
 description: Use when 素材像贴纸、悬空或画风不合。查承托与环境一致性。
-version: 0.9.5
+version: 0.9.8
 author: Game Art Director
 license: Proprietary
 metadata:

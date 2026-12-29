@@ -1,7 +1,7 @@
 ---
 name: game-ui
 description: Use when 制作游戏整页、弹窗、页签、列表或状态。核操作链。
-version: 0.9.5
+version: 0.9.8
 author: Game Art Director
 license: Proprietary
 metadata:

@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "project": "sample",
+  "revision": "r1",
+  "canvas": [
+    720,
+    1440
+  ],
+  "safe": [
+    12,
+    36,
+    708,
+    1404
+  ],
+  "entry": "shop",
+  "screens": [
+    {
+      "id": "shop",
+      "purpose": "比较商品并购买",
+      "states": [
+        "default",
+        "empty",
+        "error"
+      ],
+      "links": [
+        "confirm"
+      ],
+      "components": [
+        "buy",
+        "panel"
+      ],
+      "approved": false,
+      "evidence": ""
+    },
+    {
+      "id": "confirm",
+      "purpose": "核对消耗后返回",
+      "states": [
+        "default",
+        "waiting",
+        "failed"
+      ],
+      "links": [
+        "shop"
+      ],
+      "components": [
+        "buy"
+      ],
+      "approved": false,
+      "evidence": ""
+    }
+  ],
+  "tokens": {
+    "accent": {
+      "kind": "color",
+      "value": "#16856C"
+    },
+    "edge": {
+      "kind": "px",
+      "value": 6
+    },
+    "light": {
+      "kind": "note",
+      "value": "左上宽面光，侧面暗一级"
+    }
+  },
+  "components": [
+    {
+      "id": "buy",
+      "size": [
+        120,
+        48
+      ],
+      "states": [
+        "normal",
+        "pressed",
+        "disabled"
+      ],
+      "uses": [
+        "accent",
+        "light"
+      ],
+      "text": "dynamic",
+      "transparent": true,
+      "margins": [
+        16,
+        10,
+        18,
+        12
+      ],
+      "slots": {
+        "normal": [
+          0,
+          0,
+          120,
+          48
+        ],
+        "pressed": [
+          120,
+          0,
+          240,
+          48
+        ],
+        "disabled": [
+          240,
+          0,
+          360,
+          48
+        ]
+      }
+    },
+    {
+      "id": "panel",
+      "size": [
+        120,
+        96
+      ],
+      "states": [
+        "default"
+      ],
+      "uses": [
+        "edge"
+      ],
+      "text": "none",
+      "transparent": true,
+      "margins": [
+        20,
+        22,
+        24,
+        26
+      ],
+      "slots": {
+        "default": [
+          0,
+          48,
+          120,
+          144
+        ]
+      }
+    }
+  ],
+  "engines": [
+    "cocos",
+    "unity",
+    "godot"
+  ],
+  "review": {
+    "digest": "",
+    "evidence": ""
+  }
+}

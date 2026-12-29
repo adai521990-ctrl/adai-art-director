@@ -1,7 +1,7 @@
 ---
 name: spatial-composition
 description: Use when 新界面、宣传插画或原有版式失焦。先选视觉路径。
-version: 0.9.5
+version: 0.9.8
 author: Game Art Director
 license: Proprietary
 metadata:

@@ -1,7 +1,7 @@
 ---
 name: reference-analysis
 description: Use when 研究参考图、跨题材借鉴或复盘。只提炼有证据的方法。
-version: 0.9.5
+version: 0.9.8
 author: Game Art Director
 license: Proprietary
 metadata:

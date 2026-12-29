@@ -26,14 +26,14 @@ def export(target):
     names.update(('art-director','design-foundations','art-review'))
     if names != {f.parent.name for f in ROOT.glob('skills/*/SKILL.md')}:
         raise ValueError('skills and router disagree')
-    files=['art.py','routes.json','defaults.json','cases/library.json','templates/layout.json',
+    files=['art.py','production.py','demo.py','knowledge/production.md','templates/contract.json','routes.json','defaults.json','cases/library.json','templates/layout.json',
            'templates/project.md','templates/layers.json','templates/variants.json',
            'templates/reference.md','templates/style-review.md','evaluations/design-errors.md',
            'knowledge/compositions.md','knowledge/design.md','evaluations/tasks.json','evaluations/README.md','requirements.txt']
     for name in sorted(names):
         ref='skills/'+name+'/SKILL.md'
         text=(ROOT/ref).read_text(encoding='utf8')
-        if not text.startswith('---\nname: '+name+'\n') or 'version: 0.9.5' not in text or '## When to Use' not in text:
+        if not text.startswith('---\nname: '+name+'\n') or 'version: 0.9.8' not in text or '## When to Use' not in text:
             raise ValueError('metadata mismatch '+name)
         files.append(ref)
     if any((ROOT/f).resolve()!=ROOT/f for f in files):
